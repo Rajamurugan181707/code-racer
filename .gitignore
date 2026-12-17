@@ -3,3 +3,6 @@
 *.log
 Screenshot *.png
 node_modules/
+.env
+.env.*
+!.env.example
