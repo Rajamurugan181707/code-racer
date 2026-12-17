@@ -17,7 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:20px 48px;display:grid;gap:18px}
 h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;text-wrap:balance;margin:0}
-.eyebrow{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;margin:0}
+.eyebrow{font-family:var(--mono);font-size:13px;margin:0}
 
 /* header */
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
@@ -32,16 +32,24 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.01em;text-wrap
 .track{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
 .trackhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
 .trackhead h2{font-size:22px}
-.stats{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
 .stats b{font-weight:700}
-canvas{display:block;width:100%;height:clamp(230px,34vw,380px);cursor:text}
+.stats .key b{font-size:18px}
+#lives{display:inline-flex;gap:4px;vertical-align:-3px}
+#lives svg{width:18px;height:18px;fill:var(--amber);stroke:var(--amber);stroke-width:1.5}
+#lives svg.lost{fill:none}
+/* signature: one checkpoint per line of the program */
+.flags{display:flex;gap:4px;padding:8px 16px;background:var(--panel2)}
+.flags i{flex:1;height:6px;border-radius:4px;background:var(--line2)}
+.flags i.done{background:var(--gold)}
+canvas{display:block;width:100%;height:clamp(220px,26vw,310px);cursor:text}
 
 /* cockpit */
 .cockpit{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
 @media (max-width:880px){.cockpit{grid-template-columns:minmax(0,1fr)}}
 .panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0}
 .panel>header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 16px;background:var(--panel2);border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
-.panel>header h3{font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.panel>header h3{font-size:18px}
 .panel>header span{font-family:var(--mono);font-size:12px}
 .pbody{padding:16px;display:grid;gap:14px;min-width:0}
 
@@ -70,6 +78,7 @@ form.drive{display:flex;gap:8px;flex-wrap:wrap}
 .field input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-family:var(--mono);font-size:16px;padding:13px 0}
 .field input::placeholder{color:var(--ink);opacity:.8}
 .field input:disabled{opacity:.8}
+.tab,.btn{min-height:44px;transition:background-color .15s ease-out,border-color .15s ease-out}
 .btn{font-family:var(--disp);font-weight:700;font-size:16px;padding:11px 18px;border-radius:8px;border:2px solid var(--gold);background:var(--gold);color:var(--dark-on-bright);cursor:pointer}
 .btn:disabled{opacity:.8;cursor:not-allowed}
 .btn.ghost{background:var(--raise);border-color:var(--line2);color:var(--ink)}
@@ -85,7 +94,7 @@ form.drive{display:flex;gap:8px;flex-wrap:wrap}
 
 /* tracks list */
 .tier{display:grid;gap:6px}
-.tier h4{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.14em;margin:6px 0 2px;font-weight:700}
+.tier h4{font-family:var(--mono);font-size:13px;margin:8px 0 4px;font-weight:700}
 .lvl{display:grid;grid-template-columns:2.2em 1fr auto;align-items:center;gap:6px;width:100%;text-align:left;background:var(--raise);border:1px solid var(--line2);border-radius:7px;padding:7px 10px;color:var(--ink);font-family:var(--body);font-size:15px;cursor:pointer}
 .lvl:hover{border-color:var(--gold)}
 .lvl .n{font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
@@ -112,14 +121,20 @@ footer{font-size:14px;max-width:80ch}
 /* legibility: every glyph white */
 body, body *{color:#FFFFFF}
 .tab[aria-pressed="true"], .btn:not(.ghost){color:#06121C !important}
+/* 3D: the result card flips in, hearts spin when drawn */
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:flip-in .5s cubic-bezier(.2,.7,.3,1) both}
+  #lives svg{animation:coin .6s ease-out}
+}
+@keyframes flip-in{from{opacity:0;transform:perspective(900px) rotateX(-70deg) translateY(24px)}}
+@keyframes coin{from{transform:perspective(200px) rotateY(360deg)}}
 </style>
 
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <p class="eyebrow">30 tracks · 3 worlds · Python · C · Java</p>
       <h1>Code Racer</h1>
-      <p>Type each line of the program. Clean code boosts your car to the next checkpoint, fast and clean lines build a combo, and a bug crashes it. Beat your own ghost car.</p>
+      <p>Type a program line by line. Correct lines drive your car, bugs crash it</p>
     </div>
     <div class="langs" role="group" aria-label="Language">
       <button class="tab" data-lang="py" aria-pressed="true">Python</button>
@@ -135,8 +150,8 @@ body, body *{color:#FFFFFF}
         <h2 id="lvlName">Hello Road</h2>
       </div>
       <div class="stats" aria-live="polite">
-        <span>Cars <b id="lives">♥ ♥ ♥</b></span>
-        <span>Line <b id="stepCount">0/1</b></span>
+        <span class="key">Cars <b id="lives" role="img"></b></span>
+        <span class="key">Line <b id="stepCount">0/1</b></span>
         <span>Score <b id="score">0</b></span>
         <span>Combo <b id="combo">x1</b></span>
         <span>Crashes <b id="crashCount">0</b></span>
@@ -144,6 +159,7 @@ body, body *{color:#FFFFFF}
         <span>Compiler <b id="runner">checking…</b></span>
       </div>
     </div>
+    <div class="flags" id="flags" aria-hidden="true"></div>
     <canvas id="road" aria-label="Your car on the track. It moves one checkpoint per correct line and crashes on an error."></canvas>
   </section>
 
@@ -162,7 +178,7 @@ body, body *{color:#FFFFFF}
           <div class="editor-head"><span id="editorFile">main.py</span><span>indentation is added for you</span></div>
           <div class="code" id="code"></div>
         </div>
-        <div class="legend"><span>▶ type this line</span><span>✓ compiled</span><span>✗ crashed here</span><span><i>italic</i> = given code</span></div>
+        <div class="legend"><span>› type this line</span><span>✓ compiled</span><span>✗ crashed here</span><span><i>italic</i> = given code</span></div>
 
         <form class="drive" id="drive" autocomplete="off">
           <label class="field" for="codeInput">
@@ -1347,7 +1363,15 @@ function renderAll(){
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === state.lang));
   $('#lvlTag').textContent = `${lvl.tier} · Track ${state.level + 1} of ${LEVELS.length}`;
   $('#lvlName').textContent = lvl.name;
-  $('#lives').textContent = Array.from({length:3}, (_, i) => i < state.lives ? '♥' : '♡').join(' ');
+  if ($('#lives').dataset.n !== String(state.lives)) $('#lives').innerHTML = Array.from({length:3}, (_, i) => `<svg class="${i < state.lives ? '' : 'lost'}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg>`).join('');
+  const trackEl = $('.track'), trackKey = state.lang + state.level;
+  if (trackEl.dataset.k !== trackKey){ // 3D swing-in when the track changes
+    trackEl.dataset.k = trackKey;
+    if (!reduce) trackEl.animate([{transform:'perspective(1200px) rotateX(18deg) scale(.96)', opacity:.3}, {transform:'perspective(1200px) rotateX(0) scale(1)', opacity:1}], {duration:600, easing:'cubic-bezier(.2,.7,.3,1)'});
+  }
+  $('#lives').setAttribute('aria-label', `${state.lives} of 3 left`);
+  $('#lives').dataset.n = state.lives;
+  $('#flags').innerHTML = state.typed.map((_, i) => `<i class="${i < state.step ? 'done' : ''}"></i>`).join('');
   $('#stepCount').textContent = `${state.step}/${n}`;
   $('#crashCount').textContent = state.crashes;
   $('#score').textContent = state.score.toLocaleString('en-IN');
@@ -1372,7 +1396,7 @@ function renderAll(){
     let mark = '', text;
     if (l.given){ row.classList.add('given'); text = l.code; }
     else if (state.entered[i] !== undefined){ mark = '✓'; text = l.ind + state.entered[i]; }
-    else if (i === li){ mark = state.crashedLine === i ? '✗' : '▶'; row.classList.add(state.crashedLine === i ? 'crashed' : 'cur'); text = l.ind + (input.value.trim() || '_'); curEl = row; }
+    else if (i === li){ mark = state.crashedLine === i ? '✗' : '›'; row.classList.add(state.crashedLine === i ? 'crashed' : 'cur'); text = l.ind + (input.value.trim() || '_'); curEl = row; }
     else text = l.ind + '· · ·';
     const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1;
     const mk = document.createElement('span'); mk.className = 'mk'; mk.textContent = mark;
@@ -1409,7 +1433,7 @@ function renderLevels(){
       const b = document.createElement('button'); b.className = 'lvl'; b.type = 'button';
       if (i === state.level) b.setAttribute('aria-current', 'true');
       b.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span></span><span class="s"></span>`;
-      b.children[1].textContent = (i === state.level ? '▶ ' : '') + LEVELS[i].name;
+      b.children[1].textContent = LEVELS[i].name;
       b.children[2].textContent = st ? starText(st) : '—';
       const best = (save.best || {})[state.lang + ':' + i];
       b.setAttribute('aria-label', `Track ${i + 1}, ${LEVELS[i].name}, ${st} stars` + (best ? `, best score ${best.score}` : ''));
