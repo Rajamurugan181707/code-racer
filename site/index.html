@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Code Racer: type Python, C or Java line by line to drive your car. 30 tracks in 3 worlds, real compilers, combos and a ghost car.">
-<meta name="theme-color" content="#121514">
+<meta name="theme-color" content="#938E88">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23121514%27/%3E%3Cpath d=%27M8 40 L12 30 Q20 18 34 18 Q44 18 50 28 L58 32 L58 42 Z%27 fill=%27%23E8B422%27/%3E%3Ccircle cx=%2720%27 cy=%2742%27 r=%276%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2746%27 cy=%2742%27 r=%276%27 fill=%27%23fff%27/%3E%3C/svg%3E">
 <title>Code Racer</title>
 <style>
@@ -14,7 +14,7 @@
 :root{
   --bg:#121514; --bg2:#0C0E0D; --panel:#181C1A; --panel2:#1F2421; --raise:#272D2A;
   --line:#343A36; --line2:#938E88;
-  --ink:#FFFFFF; --mute:#B9B3AB;
+  --paper:#938E88; --ink:#FFFFFF; --mute:#B9B3AB;
   --accent:#E8B422; --warn:#FF7B4A; --ok:#8FD6B2; --info:#D8D2C8;
   --dark-on-bright:#121514;
   --disp:Archivo,"Archivo Fallback","Arial Narrow",ui-sans-serif,system-ui,sans-serif;
@@ -25,21 +25,21 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:#121514;font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(14px,3vw,32px);padding-block:clamp(18px,3vw,36px) 64px;display:grid;gap:clamp(14px,2vw,24px)}
 h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:0}
 .eyebrow,.panel>header span,.editor-head,.legend,.progress,.tier h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;padding-bottom:clamp(14px,2vw,22px);border-bottom:1px solid var(--line2)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 32px;padding-bottom:clamp(14px,2vw,22px);border-bottom:1px solid #121514}
 .brand h1{font-size:clamp(44px,9vw,104px);line-height:.88;text-transform:uppercase;font-weight:900;font-stretch:80%;letter-spacing:-.045em}
 .brand h1::after{content:"";display:inline-block;width:.16em;height:.16em;margin-left:.08em;background:var(--accent)}
-.brand p{margin:14px 0 0;max-width:46ch;color:var(--mute);font-size:17px}
-.langs{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line2)}
-.tab{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border:0;border-right:1px solid var(--line2);border-radius:0;background:transparent;color:var(--ink);cursor:pointer;min-width:92px}
+.brand p{margin:14px 0 0;max-width:46ch;color:#121514;font-size:17px}
+.langs{display:flex;gap:0;flex-wrap:wrap;border:1px solid #121514}
+.tab{font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:9px 20px;border:0;border-right:1px solid #121514;border-radius:0;background:transparent;color:#121514;cursor:pointer;min-width:92px}
 .tab:last-child{border-right:0}
-.tab[aria-pressed="true"]{background:var(--accent);color:var(--dark-on-bright)}
-.tab:not([aria-pressed="true"]):hover{background:var(--raise)}
+.tab[aria-pressed="true"]{background:#121514;color:#fff}
+.tab:not([aria-pressed="true"]):hover{background:rgba(18,21,20,.14)}
 
 /* track */
 .track{border:1px solid var(--line2);background:var(--panel);overflow:hidden}
@@ -133,10 +133,12 @@ form.drive{display:flex;gap:8px;flex-wrap:wrap}
 .card pre{margin:0;background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px 12px;font-family:var(--mono);font-size:14px;overflow-x:auto}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-footer{font-size:14px;max-width:80ch;color:var(--mute)}
+footer{font-size:14px;max-width:80ch;color:#121514}
 
 /* legibility: text is white or warm light grey (>=7:1 on every panel); dark text only on the accent */
-.tab[aria-pressed="true"], .btn:not(.ghost){color:#121514}
+.btn:not(.ghost){color:#121514}
+.track,.panel,.howto,.modal{color:#fff}
+.top :focus-visible,footer :focus-visible{outline-color:#121514}
 /* motion: result card flips in, hearts spin when drawn, page content rises on load */
 @media (prefers-reduced-motion:no-preference){
   .card{animation:flip-in .5s var(--ease) both}
@@ -148,32 +150,22 @@ footer{font-size:14px;max-width:80ch;color:var(--mute)}
 @keyframes flip-in{from{opacity:0;transform:perspective(900px) rotateX(-70deg) translateY(24px)}}
 @keyframes coin{from{transform:perspective(200px) rotateY(360deg)}}
 
-/* loading screen */
-.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(18px,3vw,36px);transition:opacity .5s var(--ease),visibility .5s}
-.loader.done{opacity:0;visibility:hidden}
-.loader .lt{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.loader .lmid{display:grid;place-items:center;align-content:center;gap:28px}
-.loader h1{font-size:clamp(40px,10vw,120px);line-height:.88;text-transform:uppercase;font-weight:900;font-stretch:80%;letter-spacing:-.045em;margin:0}
-.loader h1 i{display:inline-block;width:.16em;height:.16em;margin-left:.08em;background:var(--accent)}
-.loader .road{position:relative;width:min(560px,80vw);height:34px;border-bottom:2px dashed var(--line2)}
-.loader .car{position:absolute;bottom:-1px;left:0;width:56px;height:26px;transform:translateX(calc(var(--p,0) * (min(560px,80vw) - 56px)))}
-.loader .lb{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.loader .pct{font-family:var(--disp);font-weight:900;font-stretch:80%;font-size:clamp(64px,14vw,168px);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
-.loader .bar{height:4px;background:var(--line);flex:1;max-width:320px;margin-bottom:8px}
-.loader .bar b{display:block;height:100%;width:calc(var(--p,0) * 100%);background:var(--accent)}
+
+/* loading screen: pit-crew diagram on warm paper (canvas) */
+.loader{position:fixed;inset:0;z-index:100;background:var(--paper);color:#121514;transition:transform .9s cubic-bezier(.7,0,.2,1),visibility .9s}
+.loader.done{transform:translateY(-100%);visibility:hidden}
+.loader canvas{position:absolute;inset:0;width:100%;height:100%;cursor:default}
+.loader .lname,.loader .pct{position:absolute;left:clamp(18px,3vw,32px);font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#121514}
+.loader .lname{top:clamp(18px,3vw,32px);font-weight:700}
+.loader .pct{bottom:clamp(18px,3vw,32px);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 
 <div class="loader" id="loader" role="status" aria-live="polite">
-  <div class="lt"><span>Code Racer</span><span>30 tracks · 3 worlds</span></div>
-  <div class="lmid">
-    <h1>Warming up<i></i></h1>
-    <div class="road" aria-hidden="true">
-      <svg class="car" viewBox="0 0 56 26" fill="#E8B422"><path d="M2 18l3-7q5-7 17-7 9 0 14 6l14 3v5z"/><circle cx="14" cy="20" r="5" fill="#fff"/><circle cx="42" cy="20" r="5" fill="#fff"/></svg>
-    </div>
-  </div>
-  <div class="lb"><span class="pct" id="loadPct">0%</span><span class="bar" aria-hidden="true"><b></b></span></div>
+  <canvas id="loadCv" aria-hidden="true"></canvas>
+  <span class="lname">CODERACER</span>
+  <span class="pct" id="loadPct">0%</span>
 </div>
 <div class="wrap">
   <header class="top">
@@ -2136,15 +2128,63 @@ if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({lang:state.l
 if (hot && typeof hot.ready === 'function') hot.ready(start); else start(hot && hot.data ? hot.data : {});
 </script>
 <script>
-/* loading screen: eases to 90%, then finishes when the page and fonts are ready (min 1.2s) */
-(()=>{const L=document.getElementById('loader'),T=document.getElementById('loadPct');if(!L)return;
-const t0=performance.now();let p=0,ready=false;
-const set=v=>{p=v;L.style.setProperty('--p',v);T.textContent=Math.round(v*100)+'%'};
-const ok=()=>{ready=true};
-Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,4000))]).then(()=>{document.readyState==='complete'?ok():addEventListener('load',ok,{once:true})});
-(function tick(now){const t=(now-t0)/1200;
- if(ready&&t>=1){set(1);setTimeout(()=>{L.classList.add('done');setTimeout(()=>L.remove(),600)},250);return}
- set(Math.min(ready?1:.9,p+(Math.min(t,1)*.9-p)*.25+.002));requestAnimationFrame(tick)})(t0);
+/* loading screen: a pit crew (white dots) closes in on the car (two mustard lines) as the percent climbs.
+   Eases to 90%, finishes when the page and fonts are ready (min 3s), then the crew scatters and the screen lifts. */
+(()=>{const L=document.getElementById('loader'),T=document.getElementById('loadPct'),cv=document.getElementById('loadCv');if(!L)return;
+const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,M='#E8B422',N=20,MIN=3000;
+let W,H,S,dpr;
+const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;S=Math.min(W,H);cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
+fit();addEventListener('resize',fit);
+const TH=.23,cs=Math.cos(TH),sn=Math.sin(TH);
+const wp=(x,y)=>[W/2+(x*cs-y*sn)*S,H/2+(x*sn+y*cs)*S]; // local car frame (units of S) -> screen
+const G=.075,HL=.14; // half gap between the two body lines, half length
+const targets=[];
+for(let i=0;i<8;i++){const y=-.12+i*.034;targets.push(wp(-G-.05+(i%2)*.012,y),wp(G+.05-(i%2)*.012,y+.02))}
+targets.push(wp(-.03,HL+.05),wp(.03,HL+.07),wp(-.025,-HL-.045),wp(.035,-HL-.07));
+const rnd=(()=>{let a=7;return()=>(a=(a*16807)%2147483647)/2147483647})();
+const starts=targets.map(()=>{const a=rnd()*6.283,r=Math.max(W,H)*.7;return[W/2+Math.cos(a)*r,H/2+Math.sin(a)*r]});
+const born=new Array(N).fill(-1);
+const ease=k=>1-Math.pow(1-k,3);
+function arrow(x,y,len,a){const hx=x+Math.cos(a)*len,hy=y+Math.sin(a)*len;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(hx,hy);
+ for(const d of[-.6,.6]){ctx.moveTo(hx,hy);ctx.lineTo(hx-Math.cos(a+d)*len*.4,hy-Math.sin(a+d)*len*.4)}ctx.stroke()}
+const arrows=[[.14,-.34],[.12,-.25],[-.1,.27],[-.12,.35],[-.145,.43]],abirth=[];
+let p=0,ready=false,t0=performance.now(),tOut=0;
+Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,5000))]).then(()=>{document.readyState==='complete'?ready=true:addEventListener('load',()=>ready=true,{once:true})});
+function draw(now){
+ const t=now-t0,out=tOut?Math.max(0,Math.min((now-tOut)/700,1)):0,fade=1-out;
+ ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
+ // car: two body lines with a small tick on each
+ ctx.strokeStyle=M;ctx.lineWidth=Math.max(3,S*.005);ctx.globalAlpha=fade;
+ const lift=out*H*.6;
+ for(const sd of[-1,1]){const a=wp(sd*G,-HL),b=wp(sd*G,HL);ctx.beginPath();ctx.moveTo(a[0],a[1]-lift);ctx.lineTo(b[0],b[1]-lift);
+  const k=wp(sd*G,sd*.04),k2=wp(sd*G-sd*.028,sd*.04+.006);ctx.moveTo(k[0],k[1]-lift);ctx.lineTo(k2[0],k2[1]-lift);ctx.stroke()}
+ // arrows appear one by one
+ ctx.lineWidth=Math.max(2.5,S*.0042);
+ arrows.forEach((q,j)=>{if(p>.08+j*.16&&!abirth[j])abirth[j]=now;if(!abirth[j])return;
+  const k=still?1:Math.min((now-abirth[j])/450,1),[x,y]=wp(q[0],q[1]);ctx.globalAlpha=fade*k;arrow(x+(1-k)*8,y-(1-k)*20-lift*.5,S*.028,1.8)});
+ // crew
+ ctx.fillStyle='#fff';
+ for(let i=0;i<N;i++){
+  if(born[i]<0&&p>=(i+1)/(N+1))born[i]=now;if(born[i]<0)continue;
+  const k=still?1:ease(Math.min((now-born[i])/750,1)),x0=starts[i][0],y0=starts[i][1],x1=targets[i][0],y1=targets[i][1];
+  let x=x0+(x1-x0)*k,y=y0+(y1-y0)*k;
+  if(k===1&&!still){x+=Math.sin(t/700+i)*1.4;y+=Math.cos(t/800+i*2)*1.4}
+  if(out){const dx=x-W/2,dy=y-H/2,m=1+out*3;x=W/2+dx*m;y=H/2+dy*m}
+  ctx.globalAlpha=fade;ctx.beginPath();ctx.arc(x,y,Math.max(5,S*.0085),0,6.283);ctx.fill()}
+ ctx.globalAlpha=1;
+}
+function tick(now){
+ const t=now-t0;
+ if(!tOut){
+  if(ready&&t>=MIN)p=Math.min(1,p+.03);else p=Math.min(ready?1:.9,p+(Math.min(t/MIN,1)*.9-p)*.1+.0008);
+  T.textContent=Math.round(p*100)+'%';
+  if(p>=1){tOut=now+350}
+ }
+ draw(now);
+ if(tOut&&now>=tOut+700){L.classList.add('done');setTimeout(()=>L.remove(),1000);return}
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
 })();
 </script>
 </body>
