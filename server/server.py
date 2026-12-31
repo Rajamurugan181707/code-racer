@@ -201,12 +201,19 @@ HITS_LOCK = threading.Lock()
 def allowed(ip):
     now = time.monotonic()
     with HITS_LOCK:
+        # The address comes from a header a caller can fake, so there is also one cap for everyone together.
+        total = HITS["*"]
+        while total and now - total[0] > 60:
+            total.popleft()
+        if len(total) >= RATE_PER_MINUTE * 5:
+            return False
         q = HITS[ip]
         while q and now - q[0] > 60:
             q.popleft()
         if len(q) >= RATE_PER_MINUTE:
             return False
         q.append(now)
+        total.append(now)
         if len(HITS) > 10_000:
             HITS.clear()
         return True
