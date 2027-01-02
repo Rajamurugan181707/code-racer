@@ -224,12 +224,14 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "CodeRacer/1"
 
     def cors(self):
-        origin = self.headers.get("Origin", "")
+        origin = self.headers.get("Origin", "").replace("\r", "").replace("\n", "")
         if "*" in ALLOWED_ORIGINS:
             self.send_header("Access-Control-Allow-Origin", "*")
-        elif origin in ALLOWED_ORIGINS:
-            self.send_header("Access-Control-Allow-Origin", origin)
-            self.send_header("Vary", "Origin")
+        else:
+            matched = next((o for o in ALLOWED_ORIGINS if o == origin), None)
+            if matched:
+                self.send_header("Access-Control-Allow-Origin", matched)
+                self.send_header("Vary", "Origin")
 
     def reply(self, code, body):
         data = json.dumps(body).encode()
